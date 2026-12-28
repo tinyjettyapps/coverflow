@@ -1,6 +1,6 @@
 'use client'
 
-import { memo, useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { memo, useCallback, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import {
   AnimatePresence,
   motion,
@@ -156,6 +156,19 @@ const defaultRenderImage = (props: RenderImageProps) => (
   />
 )
 
+const MOBILE_QUERY = '(max-width: 768px), (pointer: coarse)'
+const subscribeNever = () => () => {}
+const getTrue = () => true
+const getFalse = () => false
+const getIsSafari = () => /^((?!chrome|android).)*safari/i.test(window.navigator.userAgent)
+const getIsMobile = () => window.matchMedia?.(MOBILE_QUERY).matches ?? false
+
+function subscribeMobile(onChange: () => void) {
+  const mql = window.matchMedia?.(MOBILE_QUERY)
+  mql?.addEventListener?.('change', onChange)
+  return () => mql?.removeEventListener?.('change', onChange)
+}
+
 function clampIndex(index: number, length: number) {
   return Math.min(Math.max(index, 0), Math.max(length - 1, 0))
 }
@@ -184,11 +197,10 @@ export function CoverFlow({
   const [isDragging, setIsDragging] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
   const instanceId = useId().replace(/:/g, 'x')
-  const [isMounted, setIsMounted] = useState(false)
-  const [isMobile, setIsMobile] = useState(false)
-  const [isSafari, setIsSafari] = useState(false)
+  const isMounted = useSyncExternalStore(subscribeNever, getTrue, getFalse)
+  const isMobile = useSyncExternalStore(subscribeMobile, getIsMobile, getFalse)
+  const isSafari = useSyncExternalStore(subscribeNever, getIsSafari, getFalse)
   const [containerWidth, setContainerWidth] = useState(0)
-  useEffect(() => { setIsMounted(true) }, [])
 
   useEffect(() => {
     const container = containerRef.current
@@ -198,18 +210,6 @@ export function CoverFlow({
     })
     ro.observe(container)
     return () => ro.disconnect()
-  }, [])
-  useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return
-    const mql = window.matchMedia('(max-width: 768px), (pointer: coarse)')
-    const apply = () => setIsMobile(mql.matches)
-    apply()
-    mql.addEventListener?.('change', apply)
-    return () => mql.removeEventListener?.('change', apply)
-  }, [])
-  useEffect(() => {
-    if (typeof window === 'undefined') return
-    setIsSafari(/^((?!chrome|android).)*safari/i.test(window.navigator.userAgent))
   }, [])
   const scale = containerWidth > 0 && itemWidth > 0 ? Math.min(1, (containerWidth * 0.78) / itemWidth) : 1
   const effectiveWidth = Math.round(itemWidth * scale)
