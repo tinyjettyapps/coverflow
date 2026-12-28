@@ -14,6 +14,14 @@ class ResizeObserverStub {
 
 vi.stubGlobal('ResizeObserver', ResizeObserverStub)
 
+class IntersectionObserverStub {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+
+vi.stubGlobal('IntersectionObserver', IntersectionObserverStub)
+
 vi.stubGlobal(
   'matchMedia',
   (query: string): MediaQueryList => ({

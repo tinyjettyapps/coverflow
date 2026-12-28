@@ -216,13 +216,6 @@ export default function GetStartedClient({
     return () => observers.forEach((o) => o.disconnect())
   }, [])
 
-  useEffect(() => {
-    fetch('/docs/get-started.mdx')
-      .then((res) => res.text())
-      .then(setMdxContent)
-      .catch((err) => console.error('Failed to load MDX:', err))
-  }, [])
-
   const copyUsageCode = () => {
     if (!usageCodeRef.current) return
     navigator.clipboard.writeText(usageCodeRef.current.innerText)
@@ -267,6 +260,7 @@ export default function GetStartedClient({
       if (!response.ok) return
 
       const mdx = await response.text()
+      setMdxContent(mdx)
       await navigator.clipboard.writeText(mdx)
 
       setPageCopied(true)

@@ -9,11 +9,6 @@ import { GET } from '@/app/docs/coverflow.tsx/route'
 const FULL_SOURCE = 'export function CoverFlow() {}\n// full source'
 const PREVIEW = "'use client'\n// preview"
 
-class IntersectionObserverStub {
-  observe() {}
-  disconnect() {}
-}
-
 const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
   const url = String(input)
   return new Response(url === '/docs/coverflow.tsx' ? FULL_SOURCE : '{}')
@@ -24,7 +19,6 @@ const sourceRequests = () =>
 
 describe('docs component source', () => {
   beforeEach(() => {
-    vi.stubGlobal('IntersectionObserver', IntersectionObserverStub)
     vi.stubGlobal('fetch', fetchMock)
   })
 
