@@ -1,9 +1,9 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react'
-import { CoverFlow, type CoverFlowItem, type RenderImageProps } from '../../components/coverflow'
-import Image from 'next/image'
+import { CoverFlow, type CoverFlowItem } from '@/components/coverflow'
+import { renderNextImage } from '@/components/next-image-renderer'
 
 const playgroundItems: CoverFlowItem[] = [
   { id: 1, image: '/anime/Sanemi.jpeg', title: 'Sanemi Sanemi' },
@@ -231,7 +231,7 @@ export default function CoverFlowPlayground() {
             itemWidth={250}
             enableAudio={enableAudio}
             reduceMotion={reduceMotion}
-            renderImage={useCallback((props: RenderImageProps) => <Image {...props} />, [])}
+            renderImage={renderNextImage}
           />
         </div>
       </div>

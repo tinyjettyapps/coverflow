@@ -15,7 +15,8 @@ import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
 import { motion, type Variants, AnimatePresence } from 'motion/react'
 import { cn } from '@/lib/utils'
-import { CoverFlow, CoverFlowItem } from '@/registry/coverflow/coverflow'
+import { CoverFlow, CoverFlowItem } from '@/components/coverflow'
+import { renderNextImage } from '@/components/next-image-renderer'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -492,6 +493,7 @@ Be ready to answer follow-up questions and help debug issues based on the docume
                     centerGap={180}
                     stackSpacing={60}
                     enableReflection={true}
+                    renderImage={renderNextImage}
                   />
                 </div>
                 <div className="p-6 overflow-x-auto">
