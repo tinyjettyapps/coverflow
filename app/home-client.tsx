@@ -104,7 +104,13 @@ const heroStagger: Variants = {
   },
 }
 
-export default function HomeClient({ faq }: { faq?: React.ReactNode }) {
+export default function HomeClient({
+  faq,
+  stars,
+}: {
+  faq?: React.ReactNode
+  stars?: number | null
+}) {
   const [copied, setCopied] = useState(false)
   const [itemSize, setItemSize] = useState({ width: 400, height: 400 })
   const [initialIndex, setInitialIndex] = useState(0)
@@ -171,7 +177,7 @@ export default function HomeClient({ faq }: { faq?: React.ReactNode }) {
 
   return (
     <div className="m-shell">
-      <Navbar />
+      <Navbar stars={stars} />
 
       <main>
         <div className="m-wrap border-x border-dashed border-t-0 min-h-screen relative">

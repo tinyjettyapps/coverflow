@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Plus } from 'lucide-react'
+import { getGithubStars } from '@/lib/github-stars'
 import HomeClient from './home-client'
 
 export const metadata: Metadata = {
@@ -86,14 +87,16 @@ function FaqSection() {
   )
 }
 
-export default function Home() {
+export default async function Home() {
+  const stars = await getGithubStars()
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }}
       />
-      <HomeClient faq={<FaqSection />} />
+      <HomeClient faq={<FaqSection />} stars={stars} />
     </>
   )
 }

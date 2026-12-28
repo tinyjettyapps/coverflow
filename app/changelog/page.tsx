@@ -2,6 +2,7 @@ import fs from 'fs'
 import path from 'path'
 import type { Metadata } from 'next'
 import { Navbar } from '@/components/navbar'
+import { getGithubStars } from '@/lib/github-stars'
 import ChangelogClient from './changelog-client'
 
 export const metadata: Metadata = {
@@ -63,13 +64,14 @@ function parseChangelog(md: string): Entry[] {
   return entries
 }
 
-export default function ChangelogPage() {
+export default async function ChangelogPage() {
   const md = fs.readFileSync(path.join(process.cwd(), 'CHANGELOG.md'), 'utf8')
   const entries = parseChangelog(md)
+  const stars = await getGithubStars()
 
   return (
     <div className="m-shell">
-      <Navbar />
+      <Navbar stars={stars} />
       <ChangelogClient entries={entries} />
     </div>
   )

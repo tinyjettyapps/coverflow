@@ -2,6 +2,7 @@ import fs from 'fs'
 import path from 'path'
 import type { Metadata } from 'next'
 import GetStartedClient from '../get-started/get-started-client'
+import { getGithubStars } from '@/lib/github-stars'
 
 const SITE_URL = 'https://coverflow.ashishgogula.in'
 const PREVIEW_LINES = 40
@@ -40,7 +41,7 @@ const breadcrumbStructuredData = {
   ],
 }
 
-export default function DocsPage() {
+export default async function DocsPage() {
   const componentPreview = fs
     .readFileSync(
       path.join(process.cwd(), 'registry/coverflow/coverflow.tsx'),
@@ -49,6 +50,7 @@ export default function DocsPage() {
     .split('\n')
     .slice(0, PREVIEW_LINES)
     .join('\n')
+  const stars = await getGithubStars()
 
   return (
     <>
@@ -58,7 +60,7 @@ export default function DocsPage() {
           __html: JSON.stringify(breadcrumbStructuredData),
         }}
       />
-      <GetStartedClient componentPreview={componentPreview} />
+      <GetStartedClient componentPreview={componentPreview} stars={stars} />
     </>
   )
 }

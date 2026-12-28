@@ -179,8 +179,10 @@ function ProviderRow({
 
 export default function GetStartedClient({
   componentPreview,
+  stars,
 }: {
   componentPreview: string
+  stars?: number | null
 }) {
   const [copied, setCopied] = useState(false)
   const [packageManager, setPackageManager] = useState('pnpm')
@@ -340,7 +342,7 @@ Be ready to answer follow-up questions and help debug issues based on the docume
 
   return (
     <div className="m-shell">
-      <Navbar />
+      <Navbar stars={stars} />
 
       <main>
         <div className="m-wrap border-x border-dashed border-border min-h-screen relative">
