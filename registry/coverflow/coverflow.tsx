@@ -243,13 +243,17 @@ export function CoverFlow({
   const effectiveScrollX = prefersReducedMotion ? scrollX : springX
   const tick = useTickAudio(enableAudio)
 
+  const [syncedProps, setSyncedProps] = useState({ initialIndex, length: items.length })
+  if (syncedProps.initialIndex !== initialIndex || syncedProps.length !== items.length) {
+    const target = syncedProps.initialIndex !== initialIndex ? initialIndex : activeIndex
+    const next = clampIndex(target, items.length)
+    setSyncedProps({ initialIndex, length: items.length })
+    if (next !== activeIndex) setActiveIndex(next)
+  }
+
   useEffect(() => {
-    const clamped = clampIndex(initialIndex, items.length)
-    if (clamped !== activeIndexRef.current) {
-      setActiveIndex(clamped)
-      scrollX.set(clamped)
-    }
-  }, [initialIndex, items.length, scrollX])
+    scrollX.set(activeIndex)
+  }, [activeIndex, scrollX])
 
   useEffect(() => {
     if (reportedIndexRef.current === activeIndex) return
