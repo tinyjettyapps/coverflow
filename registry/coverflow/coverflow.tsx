@@ -225,7 +225,7 @@ export function CoverFlow({
   const onItemClickRef = useRef(onItemClick)
   const enableClickToSnapRef = useRef(enableClickToSnap)
   const onIndexChangeRef = useRef(onIndexChange)
-  const isMountedForCallbackRef = useRef(false)
+  const reportedIndexRef = useRef(safeInitial)
 
   useLayoutEffect(() => {
     activeIndexRef.current = activeIndex
@@ -252,7 +252,8 @@ export function CoverFlow({
   }, [initialIndex, items.length, scrollX])
 
   useEffect(() => {
-    if (!isMountedForCallbackRef.current) { isMountedForCallbackRef.current = true; return }
+    if (reportedIndexRef.current === activeIndex) return
+    reportedIndexRef.current = activeIndex
     onIndexChangeRef.current?.(activeIndex)
   }, [activeIndex])
 
