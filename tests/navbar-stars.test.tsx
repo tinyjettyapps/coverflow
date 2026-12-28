@@ -4,11 +4,12 @@ import { Navbar } from '@/components/navbar'
 import { getGithubStars } from '@/lib/github-stars'
 
 const fetchMock = vi.fn<typeof fetch>()
+const realFetch = globalThis.fetch
 
 describe('navbar github stars', () => {
   afterEach(() => {
     fetchMock.mockReset()
-    vi.unstubAllGlobals()
+    globalThis.fetch = realFetch
   })
 
   it('server-renders the star count passed as a prop', () => {
