@@ -4,6 +4,7 @@ import type { Metadata } from 'next'
 import GetStartedClient from '../get-started/get-started-client'
 
 const SITE_URL = 'https://coverflow.ashishgogula.in'
+const PREVIEW_LINES = 40
 
 export const metadata: Metadata = {
   title: 'Docs — Install the React Coverflow Component',
@@ -40,10 +41,14 @@ const breadcrumbStructuredData = {
 }
 
 export default function DocsPage() {
-  const componentCode = fs.readFileSync(
-    path.join(process.cwd(), 'registry/coverflow/coverflow.tsx'),
-    'utf8',
-  )
+  const componentPreview = fs
+    .readFileSync(
+      path.join(process.cwd(), 'registry/coverflow/coverflow.tsx'),
+      'utf8',
+    )
+    .split('\n')
+    .slice(0, PREVIEW_LINES)
+    .join('\n')
 
   return (
     <>
@@ -53,7 +58,7 @@ export default function DocsPage() {
           __html: JSON.stringify(breadcrumbStructuredData),
         }}
       />
-      <GetStartedClient componentCode={componentCode} />
+      <GetStartedClient componentPreview={componentPreview} />
     </>
   )
 }

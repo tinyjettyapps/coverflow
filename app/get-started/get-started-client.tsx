@@ -178,9 +178,9 @@ function ProviderRow({
 }
 
 export default function GetStartedClient({
-  componentCode,
+  componentPreview,
 }: {
-  componentCode: string
+  componentPreview: string
 }) {
   const [copied, setCopied] = useState(false)
   const [packageManager, setPackageManager] = useState('pnpm')
@@ -189,6 +189,7 @@ export default function GetStartedClient({
   )
   const [manualCopied, setManualCopied] = useState(false)
   const [isExpanded, setIsExpanded] = useState(false)
+  const [componentCode, setComponentCode] = useState<string | null>(null)
   const [usageCopied, setUsageCopied] = useState(false)
   const [pageCopied, setPageCopied] = useState(false)
   const usageCodeRef = useRef<HTMLPreElement | null>(null)
@@ -229,10 +230,28 @@ export default function GetStartedClient({
     setTimeout(() => setUsageCopied(false), 2000)
   }
 
-  const copyManualCode = () => {
-    navigator.clipboard.writeText(componentCode)
-    setManualCopied(true)
-    setTimeout(() => setManualCopied(false), 2000)
+  const loadComponentCode = async () => {
+    if (componentCode) return componentCode
+    const response = await fetch('/docs/coverflow.tsx')
+    if (!response.ok) return null
+    const code = await response.text()
+    setComponentCode(code)
+    return code
+  }
+
+  const toggleExpanded = () => {
+    if (!isExpanded) loadComponentCode().catch(() => {})
+    setIsExpanded(!isExpanded)
+  }
+
+  const copyManualCode = async () => {
+    try {
+      const code = await loadComponentCode()
+      if (!code) return
+      await navigator.clipboard.writeText(code)
+      setManualCopied(true)
+      setTimeout(() => setManualCopied(false), 2000)
+    } catch {}
   }
 
   const copyPageMdx = async () => {
@@ -795,7 +814,8 @@ export default function CoverFlowDemo() {
                           <motion.button
                             whileHover={{ scale: 1.0 }}
                             whileTap={{ scale: 0.95 }}
-                            onClick={() => setIsExpanded(!isExpanded)}
+                            onClick={toggleExpanded}
+                            aria-label={isExpanded ? 'Minimize code' : 'Maximize code'}
                             className="text-muted-foreground hover:text-foreground transition-colors p-1.5 hover:bg-background/50 rounded-md"
                           >
                             {isExpanded ? (
@@ -808,6 +828,7 @@ export default function CoverFlowDemo() {
                             whileHover={{ scale: 1.0 }}
                             whileTap={{ scale: 0.95 }}
                             onClick={copyManualCode}
+                            aria-label="Copy component source"
                             className="text-muted-foreground hover:text-foreground transition-colors p-1.5 hover:bg-background/50 rounded-md"
                           >
                             {manualCopied ? (
@@ -828,7 +849,7 @@ export default function CoverFlowDemo() {
                       >
                         <div className="p-4 overflow-x-auto">
                           <pre className="text-xs font-mono text-muted-foreground leading-relaxed">
-                            {componentCode}
+                            {componentCode ?? componentPreview}
                           </pre>
                         </div>
                         {!isExpanded && (
@@ -837,7 +858,7 @@ export default function CoverFlowDemo() {
                       </motion.div>
                       <div className="border-t border-border/50 bg-secondary/30 p-2 flex justify-center">
                         <button
-                          onClick={() => setIsExpanded(!isExpanded)}
+                          onClick={toggleExpanded}
                           className="flex items-center gap-2 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors px-3 py-1.5 rounded-md hover:bg-background/50"
                         >
                           {isExpanded ? (
