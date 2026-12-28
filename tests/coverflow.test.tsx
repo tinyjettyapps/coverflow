@@ -1,12 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { CoverFlow, type CoverFlowItem } from '@/registry/coverflow/coverflow'
-
-const items: CoverFlowItem[] = [
-  { id: 1, image: '/a.jpg', title: 'Alpha' },
-  { id: 2, image: '/b.jpg', title: 'Beta' },
-  { id: 3, image: '/c.jpg', title: 'Gamma' },
-]
+import { CoverFlow } from '@/registry/coverflow/coverflow'
+import { items } from './fixtures'
 
 describe('CoverFlow', () => {
   it('renders the title of the initial item', () => {
