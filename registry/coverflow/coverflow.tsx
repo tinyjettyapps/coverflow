@@ -136,6 +136,7 @@ export interface CoverFlowProps {
   enableScroll?: boolean
   enableAudio?: boolean
   scrollThreshold?: number
+  reduceMotion?: boolean
   className?: string
   onItemClick?: (item: CoverFlowItem, index: number) => void
   onIndexChange?: (index: number) => void
@@ -172,6 +173,7 @@ export function CoverFlow({
   enableScroll = true,
   enableAudio = false,
   scrollThreshold = 100,
+  reduceMotion,
   className,
   onItemClick,
   onIndexChange,
@@ -232,7 +234,8 @@ export function CoverFlow({
   enableClickToSnapRef.current = enableClickToSnap
   onIndexChangeRef.current = onIndexChange
 
-  const prefersReducedMotion = useReducedMotion()
+  const systemReducedMotion = useReducedMotion()
+  const prefersReducedMotion = reduceMotion ?? systemReducedMotion
   const scrollX = useMotionValue(safeInitial)
   const springX = useSpring(scrollX, { stiffness: 150, damping: 30, mass: 1 })
   const effectiveScrollX = prefersReducedMotion ? scrollX : springX

@@ -19,3 +19,15 @@ describe('CoverFlow', () => {
     expect(container).toBeEmptyDOMElement()
   })
 })
+
+describe('CoverFlow reduceMotion', () => {
+  it('survives toggling reduceMotion between undefined and a boolean', () => {
+    const { rerender } = render(<CoverFlow items={items} />)
+    expect(() => {
+      rerender(<CoverFlow items={items} reduceMotion />)
+      rerender(<CoverFlow items={items} />)
+      rerender(<CoverFlow items={items} reduceMotion={false} />)
+    }).not.toThrow()
+    expect(screen.getByRole('heading', { name: 'Alpha' })).toBeInTheDocument()
+  })
+})

@@ -12,7 +12,8 @@
     "sync:npm": "cp registry/coverflow/coverflow.tsx ../npm-coverflow/coverflow-npm/src/index.tsx",
     "format": "prettier --write .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@ashishgogula/coverflow": "^0.1.2",
