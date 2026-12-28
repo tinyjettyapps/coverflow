@@ -24,13 +24,12 @@ describe('navbar github stars', () => {
     expect(html).not.toMatch(/\d,\d{3}/)
   })
 
-  it('fetches stars with hourly revalidation', async () => {
+  it('fetches stars without opting into the persistent data cache', async () => {
     fetchMock.mockResolvedValue(Response.json({ stargazers_count: 42 }))
     vi.stubGlobal('fetch', fetchMock)
     await expect(getGithubStars()).resolves.toBe(42)
     expect(fetchMock).toHaveBeenCalledWith(
       'https://api.github.com/repos/ashishgogula/coverflow',
-      { next: { revalidate: 3600 } },
     )
   })
 
