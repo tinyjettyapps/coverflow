@@ -89,6 +89,21 @@ const albums: CoverFlowItem[] = [
   },
 ]
 
+const heroRise: Variants = {
+  hidden: { y: 24 },
+  visible: {
+    y: 0,
+    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+  },
+}
+
+const heroStagger: Variants = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.08, delayChildren: 0.1 },
+  },
+}
+
 export default function HomeClient({ faq }: { faq?: React.ReactNode }) {
   const [copied, setCopied] = useState(false)
   const [itemSize, setItemSize] = useState({ width: 400, height: 400 })
@@ -165,9 +180,9 @@ export default function HomeClient({ faq }: { faq?: React.ReactNode }) {
               className="relative z-10 flex flex-col items-center text-center"
               initial="hidden"
               animate="visible"
-              variants={staggerContainer}
+              variants={heroStagger}
             >
-              <motion.div variants={fadeUp} className="mb-6">
+              <motion.div variants={heroRise} className="mb-6">
                 <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary/50 border border-border/40 backdrop-blur-sm transition-colors hover:bg-secondary/80 hover:border-border/80 cursor-default">
                   <span className="flex h-1.5 w-1.5 rounded-full bg-foreground/70" />
                   <span className="text-xs font-medium text-muted-foreground">
@@ -175,11 +190,11 @@ export default function HomeClient({ faq }: { faq?: React.ReactNode }) {
                   </span>
                 </div>
               </motion.div>
-              <motion.h1 variants={fadeUp} className="m-h1 mb-4 max-w-[20ch]">
+              <motion.h1 variants={heroRise} className="m-h1 mb-4 max-w-[20ch]">
                 iOS-like Cover Flow for React.
               </motion.h1>
 
-              <motion.div variants={fadeUp} className="m-sub mb-8 max-w-[60ch]">
+              <motion.div variants={heroRise} className="m-sub mb-8 max-w-[60ch]">
                 Fluid, physical motion with zero layout shifts.
                 <HighlightWords
                   text="Built for the modern web with Motion and Tailwind."
@@ -188,7 +203,7 @@ export default function HomeClient({ faq }: { faq?: React.ReactNode }) {
               </motion.div>
 
               <motion.div
-                variants={fadeUp}
+                variants={heroRise}
                 className="flex flex-col mb-8 items-center gap-8"
               >
                 <div className="flex flex-wrap items-center justify-center gap-4">
@@ -204,7 +219,7 @@ export default function HomeClient({ faq }: { faq?: React.ReactNode }) {
               </motion.div>
 
               <motion.div
-                variants={fadeUp}
+                variants={heroRise}
                 className="flex flex-col items-center border-y w-full border-dashed gap-2 py-4"
               >
                 <motion.button
