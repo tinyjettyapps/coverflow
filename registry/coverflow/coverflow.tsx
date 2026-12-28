@@ -1,6 +1,6 @@
 'use client'
 
-import { memo, useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { memo, useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import {
   AnimatePresence,
   motion,
@@ -227,12 +227,14 @@ export function CoverFlow({
   const onIndexChangeRef = useRef(onIndexChange)
   const isMountedForCallbackRef = useRef(false)
 
-  activeIndexRef.current = activeIndex
-  enableScrollRef.current = enableScroll
-  scrollThresholdRef.current = scrollThreshold
-  onItemClickRef.current = onItemClick
-  enableClickToSnapRef.current = enableClickToSnap
-  onIndexChangeRef.current = onIndexChange
+  useLayoutEffect(() => {
+    activeIndexRef.current = activeIndex
+    enableScrollRef.current = enableScroll
+    scrollThresholdRef.current = scrollThreshold
+    onItemClickRef.current = onItemClick
+    enableClickToSnapRef.current = enableClickToSnap
+    onIndexChangeRef.current = onIndexChange
+  })
 
   const systemReducedMotion = useReducedMotion()
   const prefersReducedMotion = reduceMotion ?? systemReducedMotion
