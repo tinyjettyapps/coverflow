@@ -144,6 +144,7 @@ export interface CoverFlowProps {
 }
 
 const defaultRenderImage = (props: RenderImageProps) => (
+  // eslint-disable-next-line @next/next/no-img-element -- framework-agnostic fallback; pass next/image via renderImage
   <img
     src={props.src}
     alt={props.alt}
@@ -153,6 +154,8 @@ const defaultRenderImage = (props: RenderImageProps) => (
     draggable={props.draggable}
     sizes={props.sizes}
     loading={props.loading}
+    decoding="async"
+    fetchPriority={props.priority ? 'high' : 'auto'}
   />
 )
 
