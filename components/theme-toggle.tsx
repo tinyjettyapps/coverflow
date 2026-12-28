@@ -1,17 +1,17 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useSyncExternalStore } from 'react'
 import { Moon, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { motion } from 'motion/react'
 
+const subscribeNever = () => () => {}
+const getTrue = () => true
+const getFalse = () => false
+
 export function ThemeToggle() {
   const { setTheme, resolvedTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
+  const mounted = useSyncExternalStore(subscribeNever, getTrue, getFalse)
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
