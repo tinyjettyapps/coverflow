@@ -3,6 +3,10 @@
 import * as React from 'react'
 import { cn } from '@/lib/utils'
 
+type SlotProps = React.HTMLAttributes<HTMLElement> & {
+  'data-state'?: string
+}
+
 type DropdownMenuContextValue = {
   open: boolean
   setOpen: React.Dispatch<React.SetStateAction<boolean>>
@@ -75,14 +79,14 @@ export function DropdownMenuTrigger({
     setOpen((prev) => !prev)
   }
 
-  if (asChild && React.isValidElement(children)) {
-    return React.cloneElement(children as React.ReactElement<any>, {
+  if (asChild && React.isValidElement<SlotProps>(children)) {
+    return React.cloneElement(children, {
       ...props,
       'aria-haspopup': 'menu',
       'aria-expanded': open,
       'data-state': open ? 'open' : 'closed',
       onClick: (event: React.MouseEvent<HTMLElement>) => {
-        ;(children as React.ReactElement<any>).props?.onClick?.(event)
+        children.props.onClick?.(event)
         handleClick(event)
       },
     })
@@ -182,16 +186,16 @@ export function DropdownMenuItem({
     className,
   )
 
-  if (asChild && React.isValidElement(children)) {
-    return React.cloneElement(children as React.ReactElement<any>, {
+  if (asChild && React.isValidElement<SlotProps>(children)) {
+    return React.cloneElement(children, {
       ...props,
-      className: cn(itemClassName, (children as React.ReactElement<any>).props?.className),
+      className: cn(itemClassName, children.props.className),
       onClick: (event: React.MouseEvent<HTMLElement>) => {
-        ;(children as React.ReactElement<any>).props?.onClick?.(event)
+        children.props.onClick?.(event)
         handleClick(event)
       },
       onKeyDown: (event: React.KeyboardEvent<HTMLElement>) => {
-        ;(children as React.ReactElement<any>).props?.onKeyDown?.(event)
+        children.props.onKeyDown?.(event)
         handleKeyDown(event)
       },
     })
